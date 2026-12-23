@@ -355,7 +355,13 @@
 		(uuid "aba40f9e-7c5e-40b0-bcda-4c918d55bdbb")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/3d/Key.step"
+	(zone (net 0) (net_name "") (layer "F.Cu") (uuid "1eefd1a8-8566-4ec3-99b4-eb7624a1361e")
+ (name "Alps SKRT actuator copper keepout") (hatch edge 0.3)
+ (connect_pads (clearance 0)) (min_thickness 0.1)
+ (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints allowed))
+ (fill (thermal_gap 0.3) (thermal_bridge_width 0.3))
+ (polygon (pts (xy -1.050 0.250) (xy 1.050 0.250) (xy 1.050 1.550) (xy -1.050 1.550))))
+(model "${KIPRJMOD}/3d/Key.step"
 		(offset
 			(xyz 0 0 0)
 		)
