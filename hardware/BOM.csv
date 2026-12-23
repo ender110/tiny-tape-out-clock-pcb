@@ -1,0 +1,39 @@
+﻿References,Qty,Value,MPN,LCSC,Footprint,核对项,用途与注意事项,LCSC 链接
+U1,1,TT07 / QFN-64,TT07,,Package_DFN_QFN:QFN-64-1EP_9x9mm_P0.5mm_EP7.65x7.65mm,自备,Tiny Tapeout 07 独立芯片，EP 接地,
+U2,1,ATtiny10-TSHR,ATTINY10-TSHR,C128438,Package_TO_SOT_SMD:SOT-23-6,,预烧录后再装隔离电阻,https://www.lcsc.com/product-detail/C128438.html
+R1 R2 R3 R4 R20 R21,6,0R,0402WGF0000TCE,C17168,Resistor_SMD:R_0402_1005Metric,,TPI 隔离，5V 烧录时断开 R1–R4，拆下串表测 IO 与 VDDA，拆下串表测内核,https://www.lcsc.com/product-detail/C17168.html
+C1 C2 C3 C4 C5 C10 C13 C18 C19 C20 C21 C22 C23 C24 C25 C26,16,100n,CL05B104KO5NNNC,C1525,Capacitor_SMD:C_0402_1005Metric,,,https://www.lcsc.com/product-detail/C1525.html
+R5 R8 R9 R10 R11,5,10k,0402WGF1002TCE,C25744,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc.com/product-detail/C25744.html
+R6,1,47k,0402WGF4702TCE,C25792,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc.com/product-detail/C25792.html
+R7 R31 R33 R35 R37,5,100k,0402WGF1003TCE,C25741,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc.com/product-detail/C25741.html
+U3,1,SN74LVC1G17,SN74LVC1G17DBVR,C7836,Package_TO_SOT_SMD:SOT-23-5,,RC 后接施密特门，释放项目复位,https://www.lcsc.com/product-detail/C7836.html
+Y1,1,32.768 kHz,SX2M32.768KM20F30TNN,C2901603,Oscillator:Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm,核对 OE 和焊盘,有源 CMOS 振荡器，非无源晶体,https://www.lcsc.com/product-detail/C2901603.html
+SW1,1,MODE,SKRTLAE010,C110293,Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010,定位孔至焊盘间距待复核,顶部侧按，外壳固定脚接地,https://www.lcsc.com/product-detail/C110293.html
+SW2,1,ADD,SKRTLAE010,C110293,Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010,定位孔至焊盘间距待复核,顶部侧按，外壳固定脚接地,https://www.lcsc.com/product-detail/C110293.html
+J1,1,TYPEC-303-ACP16,TYPEC-303-ACP16,C720628,Clock:Xunpu_TYPEC-303-ACP16_Vertical,16个SMT触点，4个屏蔽壳焊槽须确认焊接工艺,讯普 Rev A 第 2 页，推荐板厚 0.8 ± 0.1 mm，带贴装盖 7.4 mm,https://www.lcsc.com/product-detail/C720628.html
+R12 R13,2,5k1,0402WGF5101TCE,C25905,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc.com/product-detail/C25905.html
+D1 D2 D3,3,5V ESD,PESD5V0S1BA,C2827694,Diode_SMD:D_SOD-323,,双向 ESD，靠近接口,https://www.lcsc.com/product-detail/C2827694.html
+F1,1,250 mA,BSMD1206-025-33V,C2977524,Fuse:Fuse_1206_3216Metric,,USB 输入自恢复保险丝,https://www.lcsc.com/product-detail/C2977524.html
+C6 C16 C17,3,1u,CL05A105KA5NQNC,C52923,Capacitor_SMD:C_0402_1005Metric,,,https://www.lcsc.com/product-detail/C52923.html
+U4,1,TPS22917DBVR,TPS22917DBVR,C2681320,Package_TO_SOT_SMD:SOT-23-6,,USB 斜率控制，QOD 开路,https://www.lcsc.com/product-detail/C2681320.html
+C7,1,1n,CC0402KRX7R9BB102,C106205,Capacitor_SMD:C_0402_1005Metric,,,https://www.lcsc.com/product-detail/C106205.html
+D4,1,B5819W,B5819W,C64885,Diode_SMD:D_SOD-123,,阳极 VUSB，阴极 SYS,https://www.lcsc.com/product-detail/C64885.html
+Q1,1,AO3401A,AO3401A,C15127,Package_TO_SOT_SMD:SOT-23,,P 管体二极管从 PACK_P 指向 SYS,https://www.lcsc.com/product-detail/C15127.html
+R14 R17 R19,3,1k,0402WGF1001TCE,C11702,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc.com/product-detail/C11702.html
+U5,1,MCP73831-2ATI,MCP73831T-2ATI/OT,C14879,Package_TO_SOT_SMD:SOT-23-5,验证低电流充电,4.20 V，R15 = 39k，标称约 25.6 mA,https://www.lcsc.com/product-detail/C14879.html
+R15,1,39k,0402WGF3902TCE,C25783,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc.com/product-detail/C25783.html
+C8 C9 C27 C28 C29,5,4u7,CL10A475KP8NNNC,C1705,Capacitor_SMD:C_0603_1608Metric,,,https://www.lcsc.com/product-detail/C1705.html
+BT1,1,1454 / 1S,GRP1454M1,,Clock:Cell_1454_1254_Tab_Interface,自定义焊片接口待确认,4.20 V 充电，1454 原厂焊片，1254 同电压同端子转换片可选,
+U6,1,DW01A,DW01A,C351410,Package_TO_SOT_SMD:SOT-23-6,核对保护阈值,独立保护，必须与电芯保护要求一致,https://www.lcsc.com/product-detail/C351410.html
+R16,1,100R,0402WGF1000TCE,C25076,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc.com/product-detail/C25076.html
+Q2 Q3,2,AO3400A,AO3400A,C20917,Package_TO_SOT_SMD:SOT-23,,电池低侧反向串联，两个漏极共接,https://www.lcsc.com/product-detail/C20917.html
+R18,1,1R5,FRC0603F1R50TS,C2906978,Resistor_SMD:R_0603_1608Metric,,限流检测电阻，须按保护 IC 和电芯规格验证,https://www.lcsc.com/product-detail/C2906978.html
+C11 C12 C14 C15,4,10u,CL10A106KP8NNNC,C19702,Capacitor_SMD:C_0603_1608Metric,,,https://www.lcsc.com/product-detail/C19702.html
+U7,1,MAX809T,MAX809TEUR+T,C16711,Package_TO_SOT_SMD:SOT-23,,约 3.08 V 停机，监控 SYS；验证低电量插拔和回跳,https://www.lcsc.com/product-detail/C16711.html
+U8,1,TPS63031DSKR,TPS63031DSKR,C15516,Package_SON:WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm,,固定 3.3 V，FB 直接检测输出,https://www.lcsc.com/product-detail/C15516.html
+L1,1,2.2uH,YSMC2510S-2R2M,C4945100,Inductor_SMD:L_1008_2520Metric,核对焊盘,屏蔽功率电感；核饱和电流,https://www.lcsc.com/product-detail/C4945100.html
+U9,1,AP2112K-1.8,AP2112K-1.8TRG1,C176944,Package_TO_SOT_SMD:SOT-23-5,,内核 LDO,https://www.lcsc.com/product-detail/C176944.html
+R22 R23 R24 R25 R26 R27 R28 R29,8,680R,RC0402FR-07680RL,C137948,Resistor_SMD:R_0402_1005Metric,,R22～R28 为 A～G 段，R29 为内置冒号，亮度待测,https://www.lcsc.com/product-detail/C137948.html
+DS1,1,FJ5462AH,FJ5462AH,C46908,Clock:Clock4_CC_056_12P_Review,待核对冒号、引脚、孔距,四位一体红色共阴，按带中间冒号的 12 脚接口试排，须核实样品,https://www.lcsc.com/product-detail/C46908.html
+Q4 Q5 Q6 Q7,4,SSM6N56FE,"SSM6N56FE,LM",C146449,Package_TO_SOT_SMD:SOT-563,核对 SOT-563 引脚,S1 G1 D2 S2 G2 D1，确认原厂管脚与栅极电压,https://www.lcsc.com/product-detail/C146449.html
+R32 R34 R36 R38,4,22k,0402WGF2202TCE,C25768,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc.com/product-detail/C25768.html
