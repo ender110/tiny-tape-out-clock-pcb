@@ -1,4 +1,4 @@
-"""Check the KiCad ERC, project wiring, BOM and footprint pad numbers (Python 3.9+)."""
+"""Check the KiCad ERC, PCB DRC and parity, project wiring, BOM and footprint pad numbers (Python 3.9+)."""
 from collections import defaultdict
 from pathlib import Path
 import argparse
@@ -146,6 +146,15 @@ def main():
         subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml", "-o", netlist, SCH], check=True)
         xml = ET.parse(netlist)
         inventory(xml, wiring(xml), args.footprints)
+        drc = Path(d) / "drc.rpt"
+        try:
+            subprocess.run([
+                "kicad-cli", "pcb", "drc", "--all-track-errors", "--schematic-parity",
+                "--exit-code-violations", "-o", drc, BASE / "TT07-Clock.kicad_pcb",
+            ], check=True)
+        finally:
+            if drc.exists():
+                print(drc.read_text())
 
 
 if __name__ == "__main__":

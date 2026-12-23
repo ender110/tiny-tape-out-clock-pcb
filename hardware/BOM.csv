@@ -8,8 +8,8 @@ R6,1,47k,0402WGF4702TCE,C25792,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc
 R7 R31 R33 R35 R37,5,100k,0402WGF1003TCE,C25741,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc.com/product-detail/C25741.html
 U3,1,SN74LVC1G17,SN74LVC1G17DBVR,C7836,Package_TO_SOT_SMD:SOT-23-5,,RC 后接施密特门，释放项目复位,https://www.lcsc.com/product-detail/C7836.html
 Y1,1,32.768 kHz,SX2M32.768KM20F30TNN,C2901603,Oscillator:Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm,核对 OE 和焊盘,有源 CMOS 振荡器，非无源晶体,https://www.lcsc.com/product-detail/C2901603.html
-SW1,1,MODE,SKRTLAE010,C110293,Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010,定位孔至焊盘间距待复核,顶部侧按，外壳固定脚接地,https://www.lcsc.com/product-detail/C110293.html
-SW2,1,ADD,SKRTLAE010,C110293,Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010,定位孔至焊盘间距待复核,顶部侧按，外壳固定脚接地,https://www.lcsc.com/product-detail/C110293.html
+SW1,1,MODE,SKRTLAE010,C110293,Clock:SKRTLAE010_NPTH025,局部倒角焊盘待实物确认,顶部侧按，外壳固定脚接地,https://www.lcsc.com/product-detail/C110293.html
+SW2,1,ADD,SKRTLAE010,C110293,Clock:SKRTLAE010_NPTH025,局部倒角焊盘待实物确认,顶部侧按，外壳固定脚接地,https://www.lcsc.com/product-detail/C110293.html
 J1,1,TYPEC-303-ACP16,TYPEC-303-ACP16,C720628,Clock:Xunpu_TYPEC-303-ACP16_Vertical,16个SMT触点，4个屏蔽壳焊槽须确认焊接工艺,讯普 Rev A 第 2 页，推荐板厚 0.8 ± 0.1 mm，带贴装盖 7.4 mm,https://www.lcsc.com/product-detail/C720628.html
 R12 R13,2,5k1,0402WGF5101TCE,C25905,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc.com/product-detail/C25905.html
 D1 D2 D3,3,5V ESD,PESD5V0S1BA,C2827694,Diode_SMD:D_SOD-323,,双向 ESD，靠近接口,https://www.lcsc.com/product-detail/C2827694.html
