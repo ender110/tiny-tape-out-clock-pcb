@@ -82,7 +82,16 @@ def wiring(xml):
     device("R15", "ISET GND")
     device("Q1", "VUSB SYS PACK_P")
     device("D4", "SYS VUSB")
-    device("BT1", "PACK_P CELL_N")
+    device("J2", "CELL_N PACK_P")
+    check(not any(key.startswith("BT1.") for key in nodes), "BT1 is mounted separately and plugs into J2")
+    device("R16", "PACK_P B_SENSE")
+    device("C10", "B_SENSE CELL_N")
+    device("R17", "GND ISENSE")
+    device("R19", "SYS V_MON")
+    device("C11", "V_MON GND")
+    for i, net in enumerate("AVR_V TPI_RST TPI_DAT TPI_CLK GND CLK32 CHG SYS VIO VCORE".split(), 1):
+        device(f"TP{i}", net)
+    check("TP11.1" not in nodes, "Legacy battery probe must not sit below J2")
     device("U6", "OD ISENSE OC - B_SENSE CELL_N")
     device("Q2", "OD CELL_N MID_D")
     device("Q3", "OC SENSE_R MID_D")
@@ -107,6 +116,9 @@ def inventory(xml, nodes, libraries):
     for key in nodes:
         ref, pin = key.split(".")
         pads[ref].add(pin)
+    for ref, mpn in {"BT1": "ASR00011", "J2": "BM02B-SRSS-TB(LF)(SN)",
+                     "R15": "0402WGF3902TCE", "R18": "FRC0603F3R00TS"}.items():
+        check(listed[ref]["MPN"] == mpn, f"{ref} changed, review battery limits and mating")
     pending = []
     comps = xml.findall("components/comp")
     for comp in comps:

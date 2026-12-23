@@ -1,6 +1,6 @@
 # TT07 桌面钟 · 封装复核记录
 
-[基准 A3](https://github.com/ender110/tiny-tape-out-clock-pcb/commit/3dcf641a6a9d76b86c31c70e5fed52d0e8bf6dc7) 已推送。A3K 在此基础上调整了按键局部布线、按键库封装禁布区、简化模型、版本及说明。PCB 外形、网络、器件位置和其他焊盘均不变。尺寸均以 mm 计。配套 [1∶1 试配页](TT07-Fit.pdf) 用于初筛。没有生成生产文件。
+A4 在 [A3K](https://github.com/ender110/tiny-tape-out-clock-pcb/commit/8596b5588c4e180e40daf705032bf37652540170) 的 58 × 24 板框内改用带插头电池，保留侧按键禁布区、USB-C 和单体数码管。尺寸以 mm 计。[试配及上电记录](TT07-Fit.pdf) 第 2 页需按原尺寸打印。工程供评审，未验证样品及实时库存。
 
 ## SW1、SW2 必须留空安装面铜箔
 
@@ -18,13 +18,16 @@
 - 专业版工程符号 92b9ef52 将 3 脚称为 DP，[另一份符号](https://github.com/halherta/mykicadlibrary/blob/40ebd6550441b65cc679c79cb75507016f000885/schematics/myparts.kicad_sym)称 D1_D2。其它引脚与 A3 逐项一致。1 至 12 脚依次是 E、D、待测光点、C、G、DIG4、B、DIG3、DIG2、F、A、DIG1。符号上的光点图案无法证明内部连线。尚未取得可确认的 [C46908 原厂图](https://www.lcsc.com/datasheet/C46908.pdf)。
 - [TT07 输出逻辑](https://github.com/ender110/tt07-clock/blob/06e62234b91c5e0854619810968ef71996dbc96b/src/project.v)在正常时钟状态下让 UO7 闪烁，[扫描逻辑](https://github.com/ender110/tt07-clock/blob/06e62234b91c5e0854619810968ef71996dbc96b/src/segment_show.v)依次选通四位。脱板用限流源 3.3 V 经 1 kΩ 接第 3 脚，每次仅将 12、9、8、6 中一脚接地，记录两点及各小数点。再按 A～G 验证各位。如果小数点随扫误亮、需第 5 个阴极或压降太高，需换型或修改驱动。先验证，避免直接改孔返工。
 
-## BT1 只能按定制接口询样
+### 关于冒号的补充证据
 
-从板背面正视，按键朝上，原点为左上角，向右、向下为正。BT1 中心 (8.96, 14.60)，正极 1 为 (15.96, 7.60)，负极 2 为 (15.96, 21.60)。盘面 2 × 2，无锡膏开窗。两个端点对电芯中心均偏右 7，上下各偏 7，夹角 90°，并非直径两端的对向焊片。端点半径约 9.90，按直径 14.5 和 12.2 估算，从电芯投影边缘到端点中心分别约 2.65 和 3.80。这是平面距离，不能直接作为极耳展开长度。
+[关联项目清单](https://github.com/Pasqalup/GPS-Clock/blob/0ee3b4a55200cbfe4846de6e33038317d45768d4/COMPONENT_LIST_BOM.csv)和[驱动程序](https://github.com/Pasqalup/ch32_gps_clock/blob/1288ab001cd64a1b56fc07cc000a25618d1a8797/clock_i2c.c#L158-L172)支持保留现有选型。该程序明确用第 3、4 位的 DP 驱动中间两点。按当前网表，优先测试 3 脚对 8、6 脚，再查 12、9 脚。TT07 不会单独关闭前两位的 DP。如果只是附加底部小数点发光，可在外壳面罩内侧贴不透光绝缘膜，试配图附有不同直径的裁切样例。没有中间两点时不能靠遮挡解决。未查到证据更充分且可原位直换的立创料号，暂不换成带 TM1637 的串行模块。
 
-[OpenEarable 电池配置](https://github.com/OpenEarable/open-earable-2/blob/f8f23ee84507373dc20910c4e870cc491bd40c4a/src/Battery/battery_profile.c)只支持参考电性能。未取得 GRP1454M1 带焊片尺寸图，1254 也没有已核准的具体供货型号。要求电芯厂给出最大包络、正负极出片方向、端点二维偏差、折弯高度、镍片宽厚、绝缘范围和允许焊接条件。按样品调整 BT1 或订制带绝缘焊片的电芯。1254 需同端点转接和定位环，不可按外径直接代换。
+## BT1 与 J2
 
-电池必须独立固定。负端 CELL_N 经低侧保护接地，金属外壳或负焊片不得接触 GND。不得靠阻焊层单独承担电池绝缘。普通电芯不得随板回流或直接焊接壳体。确认 4.20 V 充电、温度限制、过流与截止条件前只能用电池模拟器验证。
+- 未获得 1454 成品焊片机械图。采用 [TinyCircuits ASR00011 原厂图](https://github.com/TinyCircuits/TinyCircuits-Batteries/blob/cd25e0acd4ade7666a09faa09f0c307596413e25/ASR00011_70mAh/2D/ASR00011_70mAh.pdf) 和 [2022 年完整规格书镜像](https://github.com/stuperbad/LED-Watch/blob/87e4ef3d96fec8ac28c0bd79373d4dcf28015d77/single-color/docs/datasheets/TinyCircuits-ASR00011-70mAh-datasheet.pdf)。标称 3.7 V、70 mAh，最小 65 mAh，4.20 V 充电，标准 35 mA，最大充放电各 70 mA，按 3.0 V 截止。充电温度 10～45 °C，放电 −10～45 °C。采购时确认随货保护板、容量与接线一致。
+- 背面正视、按键在上、左上角为原点，向右向下为正。电池中心 (8.80, 14.44)，标称 15 × 15 × 5，最大 17 × 18 × 5.5，平面为 x = 0.30～17.30、y = 5.44～23.44。装配区四边各加 0.05，未给外壳定位误差、膨胀和导线留出保证值。实际最大电池距左板边仅 0.30，到 J2 最近固定焊盘水平距离 0.28。按 R1.2 圆角计算，最大包络的左下角距板边仅约 0.096。建议首批按实物尺寸筛选，装配夹具固定中心，不允许外壳压迫电池。出线 26 ± 5，须试装弯曲半径和拉力释放。电池位置与按键、主芯片和外露焊盘分开。所有焊接结束后加独立绝缘片及固定结构，防止毛刺、挤压和穿刺，不得回流或焊电芯。最大包络仅用来筛查，无法保证所有公差组合可装配。
+- 插头为 SHR-02V-S-B。[官方 ASL2112 板](https://github.com/TinyCircuits/TinyCircuits-Tiny_Peripherals-Batt_Charger-ASL2112/blob/7a4bb1796c5e04f6bd16b1ea4acd23796ec4e44a/design_files/ASL2112.brd)使用侧插 SM02B，J2.1 接地，J2.2 接充电输出。A4 采用同系列顶插 BM02B，靠白点的 1 脚 (20.48, 5.515) 为 CELL_N，2 脚 (19.48, 5.515) 为 PACK_P。**没有反接保护，先用转接夹具实测插头电压和线序**。插合高度、线束和外壳干涉未纳入 STEP。不要按线色猜测。
+- J2 以 KiCad 9 官方 Connector_JST 库的 `JST_SH_BM02B-SRSS-TB_1x02-1MP_P1.00mm_Vertical` 为依据，© KiCad Community，[CC BY-SA 4.0 及 KiCad 例外条款](https://www.kicad.org/libraries/license/)。触点 0.60 × 1.55、间距 1.00，固定脚 1.20 × 1.80、中心跨距 3.60，固定脚不接电。安装边界按壳体和触点分段，需检查靠近 DS1 第 7 脚处焊锡高度和插拔空间。
 
 ## J1 焊盘可保留，需验证板厂和装配能力
 

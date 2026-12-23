@@ -23,11 +23,12 @@ R14 R17 R19,3,1k,0402WGF1001TCE,C11702,Resistor_SMD:R_0402_1005Metric,,,https://
 U5,1,MCP73831-2ATI,MCP73831T-2ATI/OT,C14879,Package_TO_SOT_SMD:SOT-23-5,验证低电流充电,4.20 V，R15 = 39k，标称约 25.6 mA,https://www.lcsc.com/product-detail/C14879.html
 R15,1,39k,0402WGF3902TCE,C25783,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc.com/product-detail/C25783.html
 C8 C9 C27 C28 C29,5,4u7,CL10A475KP8NNNC,C1705,Capacitor_SMD:C_0603_1608Metric,,,https://www.lcsc.com/product-detail/C1705.html
-BT1,1,1454 / 1S,GRP1454M1,,Clock:Cell_1454_1254_Tab_Interface,自定义焊片接口待确认,4.20 V 充电，1454 原厂焊片，1254 同电压同端子转换片可选,
+J2,1,JST SH 1.0,BM02B-SRSS-TB(LF)(SN),C160388,Clock:JST_SH_BM02B_Vertical,1 负 2 正，核对插头线序,顶插，匹配 SHR-02V-S-B，装配前核反接,https://www.lcsc.com/product-detail/C160388.html
+BT1,1,ASR00011,ASR00011,,Clock:ASR00011_Insulated_Envelope,保护板与出线、固定、温度及极性待样件验证,TinyCircuits 501515 70mAh，带 PCM 和 SHR-02V-S-B，回流后独立固定,https://github.com/TinyCircuits/TinyCircuits-Batteries/tree/cd25e0acd4ade7666a09faa09f0c307596413e25/ASR00011_70mAh
 U6,1,DW01A,DW01A,C351410,Package_TO_SOT_SMD:SOT-23-6,核对保护阈值,独立保护，必须与电芯保护要求一致,https://www.lcsc.com/product-detail/C351410.html
 R16,1,100R,0402WGF1000TCE,C25076,Resistor_SMD:R_0402_1005Metric,,,https://www.lcsc.com/product-detail/C25076.html
 Q2 Q3,2,AO3400A,AO3400A,C20917,Package_TO_SOT_SMD:SOT-23,,电池低侧反向串联，两个漏极共接,https://www.lcsc.com/product-detail/C20917.html
-R18,1,1R5,FRC0603F1R50TS,C2906978,Resistor_SMD:R_0603_1608Metric,,限流检测电阻，须按保护 IC 和电芯规格验证,https://www.lcsc.com/product-detail/C2906978.html
+R18,1,3R0,FRC0603F3R00TS,C2930150,Resistor_SMD:R_0603_1608Metric,,限流检测电阻，须按保护 IC 和电芯规格验证,https://www.lcsc.com/product-detail/C2930150.html
 C11 C12 C14 C15,4,10u,CL10A106KP8NNNC,C19702,Capacitor_SMD:C_0603_1608Metric,,,https://www.lcsc.com/product-detail/C19702.html
 U7,1,MAX809T,MAX809TEUR+T,C16711,Package_TO_SOT_SMD:SOT-23,,约 3.08 V 停机，监控 SYS；验证低电量插拔和回跳,https://www.lcsc.com/product-detail/C16711.html
 U8,1,TPS63031DSKR,TPS63031DSKR,C15516,Package_SON:WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm,,固定 3.3 V，FB 直接检测输出,https://www.lcsc.com/product-detail/C15516.html
